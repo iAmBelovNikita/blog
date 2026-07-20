@@ -33,16 +33,6 @@ class ArticleForm(ModelForm):
         return title
 
 
-class ArticleStatusForm(ModelForm):
-    class Meta:
-        model = Article
-        fields = ["title", "content", "tags", "status"]
-
-        widgets = {
-            'tags': CheckboxSelectMultiple(),
-        }
-
-
 class SimpleSearchForm(forms.Form):
     search = forms.CharField(max_length=100, required=False, label="")
 

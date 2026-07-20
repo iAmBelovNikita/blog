@@ -35,7 +35,7 @@ class ArticleListView(ListView):
 
         if self.search_value:
             queryset = queryset.filter(
-                Q(title__icontains=self.search_value) | Q(author__icontains=self.search_value)
+                Q(title__icontains=self.search_value) | Q(author__username__icontains=self.search_value)
             )
         return queryset
 
@@ -47,7 +47,6 @@ class ArticleListView(ListView):
             context['query'] = urlencode({"search": self.search_value})
             context['search_value'] = self.search_value
         return context
-
 
 
 class ArticleDetailView(DetailView):
@@ -74,18 +73,6 @@ class ArticleUpdateView(PermissionRequiredMixin, UpdateView):
     model = Article
     permission_required = 'articles.change_article'
 
-    # def has_permission(self):
-    #     if super().has_permission():
-    #         return self.request.user.groups.filter(name='moderator').exists()
-    #     return self.request.user == self.get_object().author
-
-    # def dispatch(self, request, *args, **kwargs):
-    #     user = request.user
-    #     if not user.is_authenticated:
-    #         return redirect('articles:list')
-    #     if not user.has_perm('articles.change_article'):
-    #         raise PermissionDenied
-    #     return super().dispatch(request, *args, **kwargs)
 
 class ArticleDeleteView(DeleteView):
     template_name = "articles/delete_confirm.html"
@@ -99,8 +86,3 @@ class ArticleDeleteView(DeleteView):
         if self.request.method == 'POST':
             kwargs['instance'] = self.object
         return kwargs
-
-    # def post(self, request, *args, **kwargs):
-    #     article = get_object_or_404(Article, pk=self.kwargs.get('pk'))
-    #     article.delete()
-    #     return redirect("list")

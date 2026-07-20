@@ -12,7 +12,6 @@
                             {% if article.content %}{{ article.content|truncatewords:5 }}{% else %}---{% endif %}</p>
                         <p>Статус: {{ article.get_status_display }}</p>
                         <span>Автор: {% if article.author %}{{ article.author }}{% else %}---{% endif %}</span>
-                        <span>Блог: {% if article.blog %}{{ article.blog.title }}{% else %}---{% endif %}</span>
                         {% url 'articles:article-like' article.pk as like_url %}
                         {% include 'partial/like_button.html' with likes=article.likes like_url=like_url %}
                     </div>
@@ -23,9 +22,6 @@
                         <a href="{% url 'articles:delete' article.pk %}" class="btn btn-outline-danger">
                             <i class="fa-regular fa-trash-can"></i>
                         </a>
-{#                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#article-{{ article.pk }}-Modal">#}
-{#                            <i class="fa-regular fa-trash-can"></i>#}
-{#                        </button>#}
                     </div>
                 </div>
             </a>
