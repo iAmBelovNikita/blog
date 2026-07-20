@@ -1,0 +1,13 @@
+<span class="like-wrapper">
+    {% if request.user.is_authenticated %}
+        <button type="button"
+                class="btn btn-sm btn-outline-danger like-btn"
+                data-url="{{ like_url }}"
+                onclick="toggleLike(event, this)">
+            {% if request.user in likes.all %}Убрать лайк{% else %}Лайк{% endif %}
+        </button>
+    {% else %}
+        <i class="fa-regular fa-heart"></i>
+    {% endif %}
+    <span class="like-count">{{ likes.count }}</span>
+</span>
