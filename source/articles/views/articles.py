@@ -74,11 +74,12 @@ class ArticleUpdateView(PermissionRequiredMixin, UpdateView):
     permission_required = 'articles.change_article'
 
 
-class ArticleDeleteView(DeleteView):
+class ArticleDeleteView(PermissionRequiredMixin, DeleteView):
     template_name = "articles/delete_confirm.html"
     model = Article
     form_class = ArticleDeleteForm
     success_url = reverse_lazy("articles:list")
+    permission_required = 'articles.delete_article'
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()

@@ -1,11 +1,12 @@
 from django.shortcuts import get_object_or_404
 from django.views.generic import CreateView
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 from articles.forms import CommentForm
 from articles.models import Article, Comment
 
 
-class CommentCreateView(CreateView):
+class CommentCreateView(LoginRequiredMixin,CreateView):
     template_name = "comments/comment_create.html"
     form_class = CommentForm
     model = Comment
