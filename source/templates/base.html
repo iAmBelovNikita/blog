@@ -47,22 +47,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
-<script>
-    function toggleLike(event, button) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        fetch(button.dataset.url, {method: "GET"})
-            .then(function (response) {
-                return response.json();
-            })
-            .then(function (data) {
-                button.textContent = data.liked ? "Убрать лайк" : "Лайк";
-                var counter = button.closest(".like-wrapper").querySelector(".like-count");
-                counter.textContent = data.likes_count;
-            });
-    }
-</script>
+<script src="{% static 'js/likes.js' %}"></script>
 
 </body>
 </html>
