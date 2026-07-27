@@ -42,8 +42,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'rest_framework',
+
     'articles',
     'accounts',
+    'api_v2',
 
     'django_bootstrap5'
 ]
